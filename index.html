@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>IELTS Reading: Mapungubwe | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.02);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.2px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-link:hover {
+            background: #e3eaf2;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .section-letter {
+            font-weight: 800;
+            font-family: 'Inter', sans-serif;
+            color: #2c6e5c;
+            background: #eaf8f2;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-right: 8px;
+        }
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .matching-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.8rem 0;
+            font-size: 0.7rem;
+        }
+        .matching-table th,
+        .matching-table td {
+            border: 1px solid #e2e9f0;
+            padding: 6px 2px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .matching-table th:first-child,
+        .matching-table td:first-child {
+            text-align: left;
+            background: #fefaf0;
+            font-weight: 600;
+            padding-left: 8px;
+            font-size: 0.7rem;
+        }
+        .matching-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+            font-size: 0.65rem;
+        }
+        .radio-cell input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--accent);
+            margin: 0;
+        }
+        .people-match-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 14px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .people-statement {
+            flex: 3;
+            font-size: 0.75rem;
+            background: #faf9fe;
+            padding: 6px 12px;
+            border-radius: 18px;
+            line-height: 1.4;
+        }
+        .people-select {
+            width: 80px;
+            padding: 6px 8px;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .summary-input {
+            display: inline-block;
+            width: 110px;
+            margin: 0 5px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 5px 8px;
+            font-size: 0.7rem;
+            border-radius: 40px;
+            border: 1.5px solid #d0dae5;
+            text-align: center;
+            background: white;
+            font-weight: 500;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(44, 156, 110, 0.2);
+        }
+        .btn-submit:hover {
+            background: #1e5a48;
+            transform: scale(0.98);
+        }
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255, 255, 245, 0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255, 255, 245, 0.35);
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 12px;
+            padding: 5px 10px;
+            margin-top: 6px;
+            font-size: 0.65rem;
+        }
+        hr {
+            margin: 14px 0;
+            border-color: #e2e9f0;
+        }
+        .summary-heading {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.75rem;
+            text-align: center;
+            color: #1f3e48;
+        }
+        .mcq-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 8px 0;
+        }
+        .mcq-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.75rem;
+            background: #faf9fe;
+            padding: 5px 14px;
+            border-radius: 30px;
+            border: 1px solid #e2e9f0;
+            transition: 0.15s;
+        }
+        .mcq-option:hover {
+            background: #f0f4fa;
+        }
+        .mcq-option input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .mcq-option label {
+            cursor: pointer;
+            flex: 1;
+            padding: 4px 0;
+        }
+        .mcq-option.disabled {
+            opacity: 0.7;
+        }
+        .mcq-option.disabled input,
+        .mcq-option.disabled label {
+            cursor: not-allowed;
+        }
+        @media (max-width: 950px) {
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-section,
+            .quiz-section {
+                width: 100%;
+                height: auto;
+                border-right: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+
+        <!-- ===== LEFT: READING PASSAGE ===== -->
+        <div class="reading-section">
+            <div>
+                <h1><i class="fas fa-archway"></i> Mapungubwe</h1>
+                <div class="brand-group">
+                    <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank">
+                        <i class="fab fa-facebook"></i> Nguyễn Văn Thắng – Academic Reading
+                    </a>
+                    <span class="badge-passage"><i class="fas fa-paragraph"></i> 7 paragraphs (A–G)</span>
+                </div>
+            </div>
+
+            <p><strong class="section-letter">A.</strong> Mapungubwe, which was one of the first states in southern Africa, was formed by Bantu-speaking peoples who were farmers. The area controlled by the rulers of Mapungubwe had at its heart a large sandstone plateau, which was easily defended due to its inaccessibility. As with other kingdoms in the region of southern Africa, cattle herding and other types of farming brought plenty of food and a surplus that could be traded for needed goods. Archaeology has revealed extensive layers of bones and manure, which indicate that from the 9th century CE there were large cattle herds, the traditional source of political power in southern African communities. The archaeological record for the 10th century shows a marked increase in the number of domesticated cattle in the area as well as cotton cultivation and weaving, as indicated by abundant finds of spindle whorls.</p>
+
+            <p><strong class="section-letter">B.</strong> The total population of Mapungubwe at its peak in the mid-13th century was around 5,000 people. The chief or king of Mapungubwe was likely the wealthiest individual in the society, and would have owned more cattle and precious materials than anyone else. The king and his advisers dwelt in a stone enclosure composed of stone walls and housing built on the highest level of the community's territory, a natural sandstone hill which is some 30 metres high and 100 metres in length. Occupation on the hill dates from the 11th century and the entire complex was surrounded by a wooden palisade, as indicated by postholes made in the rock. The rest of the community lived in mud and thatch housing spread out below the hill, although there is one stone structure here. This settlement, known as Babandyanalo, covers around 5 hectares (12.3 acres) and predates the hilltop structures.</p>
+
+            <p><strong class="section-letter">C.</strong> The kings of Mapungubwe were buried at the top of the hill site in a demarcated area away from the dwellings, while other members of the community were buried at the surrounding valley level. A wooden staircase connected the two levels, the sockets for the steps being clearly visible in the sandstone cliff face. There were some grander residences dotted around the outskirts of Babandyanalo, and these probably belonged to male relatives of the king. There are many other smaller but still impressive sites across the Mapungubwe plateau, which are located anywhere from 15 to 100 kilometres from the major hill site. Containing stone residences and walls, they likely belonged to local chiefs who acted as servants to the king.</p>
+
+            <p><strong class="section-letter">D.</strong> The Mapungubwe plateau has a very high number of carnivore animal remains and ivory splinters, suggesting that the skins of these large animals and ivory elephant tusks were accumulated, probably for trade with coastal areas reached by the Limpopo River. The presence of glass beads, almost certainly from India, indicate there was trade of some sort with other states on the coast who, in turn, traded with merchants travelling from India by sea. Mapungubwe also benefitted from locally-sourced copper and the gold trade as it passed from the kingdom of Great Zimbabwe (12-15th century), situated to the north of Mapungubwe, to the coastal city of Kosala. It is likely that trade links led to a strengthening of political authority in order to control and even monopolise these lucrative interregional connections.</p>
+
+            <p><strong class="section-letter">E.</strong> Archaeological discoveries reveal that pottery was produced on a scale large enough to suggest the presence of professional potters, and is another indicator of the prosperity of Mapungubwe society. Archaeological finds include spherical vessels with short necks, beakers, and bowls, many of which have decorative stamps. There are also ceramic discs, and whistles. In addition, cattle, sheep, and goat figurines, and small figures of highly stylised humans with elongated bodies and short limbs have been found. The figures may have been used in ceremonies as offerings to ancestors, but their precise function is not known. Other discoveries include small jewellery items made from locally sourced copper.</p>
+
+            <p><strong class="section-letter">F.</strong> Beautifully decorated artefacts made of gold have also been found at Mapungubwe. A type of decoration, found nowhere else except Great Zimbabwe, involved the crafting of gold into small rectangular sheets and carving geometrical patterns into it. These sheets were then used to cover wooden objects (which have not survived) using small tacks, also made of gold. One such object that has been discovered may have been a sceptre, while additional evidence of local gold-working is a rhinoceros figurine made from small hammered sheets, and thousands of small gold beads. These objects were all found at the royal burial site and date to c. 1150. They are the first known indicators that gold had an intrinsic value of its own (as opposed to that of a currency) in southern Africa.</p>
+
+            <p><strong class="section-letter">G.</strong> The kingdom of Mapungubwe was already in decline by the late 13th century, probably because overpopulation placed too much stress on local resources, a situation that may have been brought to a crisis point by a series of droughts. Trade routes may also have shifted northwards. Certainly, the areas that now prospered were to the north, such as Great Zimbabwe.</p>
+        </div>
+
+        <!-- ===== RIGHT: QUIZ SECTION ===== -->
+        <div class="quiz-section">
+            <div class="score-area">
+                <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+                <span id="scoreDisplay">0 / 13</span>
+                <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+            </div>
+
+            <div id="quiz-container">
+
+                <!-- ===== QUESTIONS 14–19: Matching ===== -->
+                <div class="quiz-card">
+                    <div class="section-title">📌 Questions 14–19</div>
+                    <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+                        Reading Passage has seven paragraphs, <strong>A–G</strong>.<br />
+                        Which paragraph contains the following information?<br />
+                        Write the correct letter, <strong>A–G</strong>, in boxes 14–19.
+                    </div>
+                    <table class="matching-table" id="matchingTable">
+                        <thead>
+                            <tr>
+                                <th>Question</th>
+                                <th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>14.</strong> a mention of the uncertainty regarding the purpose of certain objects</td>
+                                <td class="radio-cell"><input type="radio" name="q14" value="A" /></td>
+                                <td class="radio-cell"><input type="radio" name="q14" value="B" /></td>
+                                <td class="radio-cell"><input type="radio" name="q14" value="C" /></td>
+                                <td class="radio-cell"><input type="radio" name="q14" value="D" /></td>
+                                <td class="radio-cell"><input type="radio" name="q14" value="E" /></td>
+                                <td class="radio-cell"><input type="radio" name="q14" value="F" /></td>
+                                <td class="radio-cell"><input type="radio" name="q14" value="G" /></td>
+                            </tr>
+                            <tr><td colspan="8"><div id="exp-14" class="explanation-box"></div></td></tr>
+
+                            <tr>
+                                <td><strong>15.</strong> the likelihood that a climatic factor increased the problems Mapungubwe faced</td>
+                                <td class="radio-cell"><input type="radio" name="q15" value="A" /></td>
+                                <td class="radio-cell"><input type="radio" name="q15" value="B" /></td>
+                                <td class="radio-cell"><input type="radio" name="q15" value="C" /></td>
+                                <td class="radio-cell"><input type="radio" name="q15" value="D" /></td>
+                                <td class="radio-cell"><input type="radio" name="q15" value="E" /></td>
+                                <td class="radio-cell"><input type="radio" name="q15" value="F" /></td>
+                                <td class="radio-cell"><input type="radio" name="q15" value="G" /></td>
+                            </tr>
+                            <tr><td colspan="8"><div id="exp-15" class="explanation-box"></div></td></tr>
+
+                            <tr>
+                                <td><strong>16.</strong> a mention of the location where members of the king's family are thought to have lived</td>
+                                <td class="radio-cell"><input type="radio" name="q16" value="A" /></td>
+                                <td class="radio-cell"><input type="radio" name="q16" value="B" /></td>
+                                <td class="radio-cell"><input type="radio" name="q16" value="C" /></td>
+                                <td class="radio-cell"><input type="radio" name="q16" value="D" /></td>
+                                <td class="radio-cell"><input type="radio" name="q16" value="E" /></td>
+                                <td class="radio-cell"><input type="radio" name="q16" value="F" /></td>
+                                <td class="radio-cell"><input type="radio" name="q16" value="G" /></td>
+                            </tr>
+                            <tr><td colspan="8"><div id="exp-16" class="explanation-box"></div></td></tr>
+
+                            <tr>
+                                <td><strong>17.</strong> a reference to people who brought goods by ship</td>
+                                <td class="radio-cell"><input type="radio" name="q17" value="A" /></td>
+                                <td class="radio-cell"><input type="radio" name="q17" value="B" /></td>
+                                <td class="radio-cell"><input type="radio" name="q17" value="C" /></td>
+                                <td class="radio-cell"><input type="radio" name="q17" value="D" /></td>
+                                <td class="radio-cell"><input type="radio" name="q17" value="E" /></td>
+                                <td class="radio-cell"><input type="radio" name="q17" value="F" /></td>
+                                <td class="radio-cell"><input type="radio" name="q17" value="G" /></td>
+                            </tr>
+                            <tr><td colspan="8"><div id="exp-17" class="explanation-box"></div></td></tr>
+
+                            <tr>
+                                <td><strong>18.</strong> an estimate of the size to which the Mapungubwe community grew</td>
+                                <td class="radio-cell"><input type="radio" name="q18" value="A" /></td>
+                                <td class="radio-cell"><input type="radio" name="q18" value="B" /></td>
+                                <td class="radio-cell"><input type="radio" name="q18" value="C" /></td>
+                                <td class="radio-cell"><input type="radio" name="q18" value="D" /></td>
+                                <td class="radio-cell"><input type="radio" name="q18" value="E" /></td>
+                                <td class="radio-cell"><input type="radio" name="q18" value="F" /></td>
+                                <td class="radio-cell"><input type="radio" name="q18" value="G" /></td>
+                            </tr>
+                            <tr><td colspan="8"><div id="exp-18" class="explanation-box"></div></td></tr>
+
+                            <tr>
+                                <td><strong>19.</strong> a mention of agricultural produce being exchanged for other items</td>
+                                <td class="radio-cell"><input type="radio" name="q19" value="A" /></td>
+                                <td class="radio-cell"><input type="radio" name="q19" value="B" /></td>
+                                <td class="radio-cell"><input type="radio" name="q19" value="C" /></td>
+                                <td class="radio-cell"><input type="radio" name="q19" value="D" /></td>
+                                <td class="radio-cell"><input type="radio" name="q19" value="E" /></td>
+                                <td class="radio-cell"><input type="radio" name="q19" value="F" /></td>
+                                <td class="radio-cell"><input type="radio" name="q19" value="G" /></td>
+                            </tr>
+                            <tr><td colspan="8"><div id="exp-19" class="explanation-box"></div></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- ===== QUESTIONS 20–21: Multiple Choice (TWO letters) ===== -->
+                <div class="quiz-card">
+                    <div class="section-title">📌 Questions 20–21</div>
+                    <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+                        Choose <strong>TWO</strong> letters, <strong>A–E</strong>.<br />
+                        Write the correct letters in boxes 20 and 21 on your answer sheet.<br /><br />
+                        The archaeological record reveals information about gold and the kingdom of Mapungubwe.<br />
+                        Which <strong>TWO</strong> pieces of information are mentioned by the writer?
+                    </div>
+                    <div class="mcq-group" id="mcqGroup">
+                        <div class="mcq-option">
+                            <input type="checkbox" id="mcqA" value="A" />
+                            <label for="mcqA"><strong>A</strong> Not everyone in Mapungubwe used gold as a form of payment.</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="checkbox" id="mcqB" value="B" />
+                            <label for="mcqB"><strong>B</strong> Items of gold were placed close to where Mapungubwe kings were buried.</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="checkbox" id="mcqC" value="C" />
+                            <label for="mcqC"><strong>C</strong> The most valuable item discovered in Mapungubwe was a sceptre made of gold.</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="checkbox" id="mcqD" value="D" />
+                            <label for="mcqD"><strong>D</strong> The way gold was decorated in Mapungubwe was also practised in another kingdom.</label>
+                        </div>
+                        <div class="mcq-option">
+                            <input type="checkbox" id="mcqE" value="E" />
+                            <label for="mcqE"><strong>E</strong> Working with gold was a respected occupation in the Mapungubwe community.</label>
+                        </div>
+                    </div>
+                    <div id="exp-mcq" class="explanation-box"></div>
+                </div>
+
+                <!-- ===== QUESTIONS 22–26: Summary Completion ===== -->
+                <div class="quiz-card">
+                    <div class="section-title">📝 Questions 22–26</div>
+                    <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+                        Complete the summary below.<br />
+                        Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br />
+                        Write your answers in boxes 22–26.
+                    </div>
+                    <div class="summary-heading">🏺 Archaeological discoveries</div>
+                    <div style="font-size:0.73rem; line-height:1.55;">
+                        The Mapungubwe community's <span class="summary-input"><input type="text" id="inp-22" placeholder="22" /></span>
+                        is indicated by the amount of professionally made pottery discovered at the site. Many of these objects, such as beakers and bowls, are highly decorated and have been marked with stamps. Other finds include round ceramic objects,
+                        <span class="summary-input"><input type="text" id="inp-23" placeholder="23" /></span>
+                        and figures of various animals, as well as models of people with stretched
+                        <span class="summary-input"><input type="text" id="inp-24" placeholder="24" /></span>.
+                        It is possible that these had a role in ceremonies to honour
+                        <span class="summary-input"><input type="text" id="inp-25" placeholder="25" /></span>.
+                        In addition, pieces of <span class="summary-input"><input type="text" id="inp-26" placeholder="26" /></span>
+                        made from a local metal have been found at the site.
+                    </div>
+                    <div id="exp-summary" class="explanation-box"></div>
+                </div>
+
+                <button id="submitBtn" class="btn-submit">✅ Check Answers &amp; Show Explanations</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== CORRECT ANSWERS ==========
+        const CORRECT = {
+            q14: "E",
+            q15: "G",
+            q16: "C",
+            q17: "D",
+            q18: "B",
+            q19: "A",
+            mcq: ["B", "D"], // two correct letters
+            q22: "prosperity",
+            q23: "whistles",
+            q24: "bodies",
+            q25: "ancestors",
+            q26: "jewellery"
+        };
+
+        let submitted = false;
+
+        // ========== HELPERS ==========
+        function getRadioValue(name) {
+            const el = document.querySelector(`input[name="${name}"]:checked`);
+            return el ? el.value : "";
+        }
+
+        function getSelectedMcq() {
+            const checked = [];
+            document.querySelectorAll('#mcqGroup input[type="checkbox"]:checked').forEach(cb => {
+                checked.push(cb.value);
+            });
+            return checked.sort();
+        }
+
+        function collectAnswers() {
+            const mcqSelected = getSelectedMcq();
+            return {
+                q14: getRadioValue("q14"),
+                q15: getRadioValue("q15"),
+                q16: getRadioValue("q16"),
+                q17: getRadioValue("q17"),
+                q18: getRadioValue("q18"),
+                q19: getRadioValue("q19"),
+                mcq: mcqSelected,
+                q22: document.getElementById("inp-22")?.value.trim().toLowerCase() || "",
+                q23: document.getElementById("inp-23")?.value.trim().toLowerCase() || "",
+                q24: document.getElementById("inp-24")?.value.trim().toLowerCase() || "",
+                q25: document.getElementById("inp-25")?.value.trim().toLowerCase() || "",
+                q26: document.getElementById("inp-26")?.value.trim().toLowerCase() || ""
+            };
+        }
+
+        // ========== EXPLANATIONS ==========
+        const EXPLANATIONS = {
+            14: "Paragraph E states: 'The figures may have been used in ceremonies as offerings to ancestors, but their precise function is not known.' This directly expresses uncertainty about the purpose of the figurines.",
+            15: "Paragraph G mentions that Mapungubwe's decline was 'probably because overpopulation placed too much stress on local resources, a situation that may have been brought to a crisis point by a series of droughts.' Droughts are a climatic factor.",
+            16: "Paragraph C says: 'There were some grander residences dotted around the outskirts of Babandyanalo, and these probably belonged to male relatives of the king.' This identifies the location where the king's family members are thought to have lived.",
+            17: "Paragraph D refers to 'merchants travelling from India by sea' — people who brought goods by ship to coastal areas that traded with Mapungubwe.",
+            18: "Paragraph B gives the population estimate: 'The total population of Mapungubwe at its peak in the mid-13th century was around 5,000 people.'",
+            19: "Paragraph A mentions: 'cattle herding and other types of farming brought plenty of food and a surplus that could be traded for needed goods.' This is agricultural produce exchanged for other items.",
+            mcq: "✅ Correct answers: <strong>B</strong> and <strong>D</strong>.<br><br>" +
+                "• <strong>B</strong> — Paragraph F: 'These objects were all found at the royal burial site' — gold items were placed near where kings were buried.<br><br>" +
+                "• <strong>D</strong> — Paragraph F: 'A type of decoration, found nowhere else except Great Zimbabwe' — the same gold decoration style was also practised in Great Zimbabwe.<br><br>" +
+                "❌ <strong>A</strong> — Not mentioned. &nbsp; ❌ <strong>C</strong> — Not stated as the most valuable. &nbsp; ❌ <strong>E</strong> — Not mentioned.",
+            summary: {
+                q22: "Paragraph E: 'pottery was produced on a scale large enough to suggest the presence of professional potters, and is another indicator of the <strong>prosperity</strong> of Mapungubwe society.'",
+                q23: "Paragraph E: 'There are also ceramic discs, and <strong>whistles</strong>.'",
+                q24: "Paragraph E: 'small figures of highly stylised humans with elongated <strong>bodies</strong> and short limbs.' 'Elongated' means stretched.",
+                q25: "Paragraph E: 'The figures may have been used in ceremonies as offerings to <strong>ancestors</strong>.'",
+                q26: "Paragraph E: 'Other discoveries include small <strong>jewellery</strong> items made from locally sourced copper.'"
+            }
+        };
+
+        function getExplanationForSummary(qNum, userAns, correctAns) {
+            const detail = EXPLANATIONS.summary[qNum] || "";
+            const status = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+            return `<strong>${status}</strong><br>Your answer: "${userAns || '(blank)'}" &nbsp;|&nbsp; Correct: "<strong>${correctAns}</strong>"<br><br>${detail}`;
+        }
+
+        // ========== EVALUATE ==========
+        function evaluateQuiz() {
+            if (submitted) return;
+            const user = collectAnswers();
+            let totalScore = 0;
+
+            // Q14–19
+            for (let i = 14; i <= 19; i++) {
+                const q = `q${i}`;
+                const correct = CORRECT[q];
+                const userAns = user[q];
+                const isCorrect = (userAns === correct);
+                if (isCorrect) totalScore++;
+                const expDiv = document.getElementById(`exp-${i}`);
+                if (expDiv) {
+                    const status = isCorrect ? "✅ Correct" : "❌ Incorrect";
+                    expDiv.innerHTML =
+                        `<strong>${status}</strong><br>Your answer: ${userAns || '(not selected)'} &nbsp;|&nbsp; Correct: <strong>${correct}</strong><br><br>${EXPLANATIONS[i]}`;
+                    expDiv.classList.add("show");
+                }
+            }
+
+            // MCQ 20–21 (two correct: B, D)
+            const mcqCorrect = CORRECT.mcq.slice().sort();
+            const mcqUser = user.mcq.slice().sort();
+            let mcqScore = 0;
+            for (const letter of mcqCorrect) {
+                if (mcqUser.includes(letter)) mcqScore++;
+            }
+            totalScore += mcqScore;
+            const mcqExpDiv = document.getElementById("exp-mcq");
+            if (mcqExpDiv) {
+                let detail = EXPLANATIONS.mcq;
+                const userDisplay = mcqUser.length ? mcqUser.join(', ') : '(none selected)';
+                const correctDisplay = mcqCorrect.join(', ');
+                const statusMsg = (mcqScore === 2) ? "✅ Perfect — both correct!" :
+                    (mcqScore === 1) ? "⚠️ One correct, one incorrect." :
+                    "❌ Neither correct.";
+                mcqExpDiv.innerHTML =
+                    `<strong>${statusMsg}</strong><br>Your choices: ${userDisplay} &nbsp;|&nbsp; Correct: <strong>${correctDisplay}</strong><br><br>${detail}`;
+                mcqExpDiv.classList.add("show");
+            }
+
+            // Summary Q22–26
+            let summaryHtml = `<strong>📋 Summary answers (22–26)</strong><br>`;
+            let summaryCorrectCount = 0;
+            for (let i = 22; i <= 26; i++) {
+                const q = `q${i}`;
+                const correct = CORRECT[q];
+                const userAns = user[q];
+                const ok = (userAns === correct);
+                if (ok) summaryCorrectCount++;
+                summaryHtml +=
+                    `<p><strong>${i}.</strong> Your: "${userAns || 'blank'}" → ${ok ? '✅ Correct' : '❌ Wrong (correct: <strong>'+correct+'</strong>)'}</p>`;
+                summaryHtml += `<div class="word-detail">${EXPLANATIONS.summary[q]}</div>`;
+            }
+            totalScore += summaryCorrectCount;
+            const summaryExp = document.getElementById("exp-summary");
+            if (summaryExp) {
+                summaryExp.innerHTML = summaryHtml;
+                summaryExp.classList.add("show");
+            }
+
+            document.getElementById("scoreDisplay").innerText = `${totalScore} / 13`;
+
+            // disable inputs
+            document.querySelectorAll('input[type="radio"], input[type="checkbox"], input[type="text"], select, .btn-submit')
+                .forEach(el => {
+                    if (el.id !== "resetQuizBtn") el.disabled = true;
+                });
+            document.querySelectorAll('.mcq-option').forEach(el => el.classList.add('disabled'));
+            submitted = true;
+        }
+
+        // ========== RESET ==========
+        function resetQuiz() {
+            submitted = false;
+
+            // radios 14–19
+            for (let i = 14; i <= 19; i++) {
+                document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+                const exp = document.getElementById(`exp-${i}`);
+                if (exp) exp.classList.remove("show");
+            }
+
+            // MCQ checkboxes
+            document.querySelectorAll('#mcqGroup input[type="checkbox"]').forEach(cb => cb.checked = false);
+            const mcqExp = document.getElementById("exp-mcq");
+            if (mcqExp) mcqExp.classList.remove("show");
+
+            // summary inputs
+            for (let i = 22; i <= 26; i++) {
+                const inp = document.getElementById(`inp-${i}`);
+                if (inp) inp.value = "";
+            }
+            const sumExp = document.getElementById("exp-summary");
+            if (sumExp) sumExp.classList.remove("show");
+
+            // enable all
+            document.querySelectorAll('input[type="radio"], input[type="checkbox"], input[type="text"], select')
+                .forEach(el => el.disabled = false);
+            document.querySelectorAll('.mcq-option').forEach(el => el.classList.remove('disabled'));
+            const btn = document.getElementById("submitBtn");
+            if (btn) btn.disabled = false;
+
+            document.getElementById("scoreDisplay").innerText = "0 / 13";
+        }
+
+        // ========== EVENT BINDINGS ==========
+        document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+        document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+
+        // Allow only TWO checkboxes for MCQ
+        document.querySelectorAll('#mcqGroup input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('change', function() {
+                if (submitted) return;
+                const checked = document.querySelectorAll('#mcqGroup input[type="checkbox"]:checked');
+                if (checked.length > 2) {
+                    this.checked = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
